@@ -1,0 +1,193 @@
+{extends file="layout.html"}
+
+{block name="usuario"}
+{$user}
+{/block}
+
+{block name="cuerpo"}
+<div class="container">
+    <div class="confirmation-card">
+        <div class="confirmation-header">
+            <div class="warning-icon">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#ED3F27" stroke-width="2">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                    <line x1="12" y1="9" x2="12" y2="13"></line>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+            </div>
+            <h1>Confirmar Eliminacion</h1>
+            <p>¿Esta seguro que desea eliminar a esta persona? Esta accion no se puede deshacer.</p>
+        </div>
+        
+        <div class="person-info">
+            <div class="person-photo">
+                {if $persona.per_foto}
+                    <img src="{$persona.per_foto}" alt="{$persona.per_nom}" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iI2UxZTVlOSIvPjx0ZXh0IHg9IjUwIiB5PSI1MCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE0IiBmaWxsPSIjOTk5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkeT0iMC4zNWVtIj5TaW4gRm90bzwvdGV4dD48L3N2Zz4='">
+                {else}
+                    <div class="no-photo">
+                        <span>{$persona.per_nom|substr:0:1}{$persona.per_appm|substr:0:1}</span>
+                    </div>
+                {/if}
+            </div>
+            <div class="person-details">
+                <h2>{$persona.per_appm} {$persona.per_nom}</h2>
+                <p><strong>C.I.:</strong> {$persona.per_cod}</p>
+                <p><strong>Profesion:</strong> {$persona.per_prof|default:'No especificado'}</p>
+                <p><strong>Email:</strong> {$persona.per_email|default:'No especificado'}</p>
+            </div>
+        </div>
+        
+        <div class="confirmation-actions">
+            <form method="post" action="personas.php" class="delete-form">
+                <input type="hidden" name="opcion" value="5">
+                <input type="hidden" name="cod" value="{$persona.per_cod}">
+                <button type="submit" class="btn btn-danger">Si, Eliminar</button>
+            </form>
+            <a href="personas.php" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .container {
+        padding: 2rem 1rem;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+    
+    .confirmation-card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        padding: 2.5rem;
+        border: 1px solid rgba(19, 70, 134, 0.1);
+        text-align: center;
+    }
+    
+    .confirmation-header {
+        margin-bottom: 2rem;
+    }
+    
+    .warning-icon {
+        margin-bottom: 1rem;
+    }
+    
+    .confirmation-header h1 {
+        color: #ED3F27;
+        margin-bottom: 1rem;
+        font-size: 1.8rem;
+    }
+    
+    .confirmation-header p {
+        color: #666;
+        font-size: 1.1rem;
+        line-height: 1.5;
+    }
+    
+    .person-info {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        margin-bottom: 2rem;
+        padding: 2rem;
+        background: #f8f9fa;
+        border-radius: 8px;
+        text-align: left;
+    }
+    
+    .person-photo img {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid #134686;
+    }
+    
+    .no-photo {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: #e1e5e9;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 3px solid #134686;
+    }
+    
+    .no-photo span {
+        color: #134686;
+        font-weight: bold;
+        font-size: 1rem;
+    }
+    
+    .person-details h2 {
+        color: #134686;
+        margin: 0 0 0.5rem 0;
+        font-size: 1.4rem;
+    }
+    
+    .person-details p {
+        margin: 0.25rem 0;
+        color: #666;
+    }
+    
+    .confirmation-actions {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+    }
+    
+    .delete-form {
+        margin: 0;
+    }
+    
+    .btn {
+        padding: 0.75rem 2rem;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 1rem;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+        min-width: 140px;
+    }
+    
+    .btn-danger {
+        background-color: #ED3F27;
+        color: white;
+    }
+    
+    .btn-danger:hover {
+        background-color: #d32f1a;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(237, 63, 39, 0.3);
+    }
+    
+    .btn-secondary {
+        background-color: #FDF4E3;
+        color: #134686;
+        border: 2px solid #134686;
+    }
+    
+    .btn-secondary:hover {
+        background-color: #FEB21A;
+        transform: translateY(-2px);
+    }
+    
+    @media (max-width: 768px) {
+        .person-info {
+            flex-direction: column;
+            text-align: center;
+        }
+        
+        .confirmation-actions {
+            flex-direction: column;
+        }
+        
+        .btn {
+            width: 100%;
+        }
+    }
+</style>
+{/block}
